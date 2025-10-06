@@ -1,8 +1,11 @@
+import java.util.Random;
+
 public class ThingList{
 
     private Node head;
+    private Random rand = new Random(System.currentTimeMillis());
 
-    public class Node{
+    private class Node{
         public Thing data;
         public Node next;
 
@@ -13,9 +16,10 @@ public class ThingList{
         }
     }
 
+    
   
-    public void add(Node node){
-        Node newNode = node;
+    public void addThing(Thing thing){
+        Node newNode = new Node(thing);
         
         if(head == null){
             head = newNode;
@@ -38,10 +42,10 @@ public class ThingList{
         System.out.flush();   
     }
 
-    public void moveAll(){
+    public void moveAll(Random rand){
         Node current = head;
         while(current != null){
-            current.data.maybeTurn();
+            current.data.maybeTurn(rand);
             current.data.step();
             current = current.next;
         }

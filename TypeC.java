@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class TypeC extends Thing{
     public TypeC(int row, int col, int dir, int timeSinceLast, char lab){
         this.row = row;
@@ -17,7 +19,7 @@ public class TypeC extends Thing{
 
     private boolean east = true;
     private boolean north = true;
-    public void maybeTurn(){
+    public void maybeTurn(Random rand){
         int i = rand.nextInt(10);
         timeSinceLast++;
         if(timeSinceLast == 10 && (i % 2 == 1)){

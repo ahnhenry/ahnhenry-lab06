@@ -1,3 +1,5 @@
+import java.util.Random;
+
 public class TypeA extends Thing{
     public TypeA(int row, int col, int dir, char lab){
         this.row = row;
@@ -8,12 +10,11 @@ public class TypeA extends Thing{
     public  void rightTurn() {
         dir = (dir + 1) % 4;
       }
-    
     public void leftTurn() {
     dir = (dir + 3) % 4;
     }
 
-    public void maybeTurn(){
+    public void maybeTurn(Random rand){
         int i = rand.nextInt(3);
         if (i == 1) {
             rightTurn();

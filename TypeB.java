@@ -1,4 +1,7 @@
+import java.util.Random;
+
 public class TypeB extends Thing{
+    
         public TypeB(int row, int col, int dir, int timeSinceLast, char lab){
             this.row = row;
             this.col = col;
@@ -12,7 +15,7 @@ public class TypeB extends Thing{
         public void leftTurn() {
         dir = (dir + 3) % 4;
         }
-        public void maybeTurn(){
+        public void maybeTurn(Random rand){
             int i = rand.nextInt(3);
             
             timeSinceLast++;
